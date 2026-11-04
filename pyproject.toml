@@ -44,5 +44,6 @@ known-first-party = [
     "render_cover",
     "render_docs",
     "render_flags",
+    "render_portal",
     "seed_posts",
 ]
