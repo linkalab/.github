@@ -76,11 +76,11 @@ AWS cloud, data pipelines, machine learning and agentic systems, business intell
 We write about enterprise AI from the point of view of the people who have to run it and then defend it: rules, accountability, control, and now and then the technical arithmetic nobody bothers to do. The articles are in Italian.
 
 <!-- BLOG-POST-LIST:START -->
+- [Orchestrazione Agentica: come governare ecosistemi di agenti AI in azienda](https://linkalab.it/linkalab-magazine-orchestrazione-agentica-agenti-ai-azienda/) <sub>03.12.2026</sub>
 - [I permessi degli agenti AI alla prova degli attacchi](https://linkalab.it/ricerca-sviluppo-permessi-agenti-ai-prompt-injection-controllo-azioni/) <sub>30.11.2026</sub>
 - [Gemma 4 E2B su una GPU da portatile: LoRA consente di ottenere un incremento relativo della F1 di circa il 34,4%](https://linkalab.it/ricerca-sviluppo-gemma-4-e2b-lora-fine-tuning-gpu-8gb/) <sub>24.11.2026</sub>
 - [Dal PoC alla produzione: perché un progetto AI funziona in demo ma fallisce nella realtà aziendale](https://linkalab.it/dal-poc-alla-produzione-ai-enterprise-industrializzazione/) <sub>12.11.2026</sub>
 - [Un agente AI che scrive nel Data Catalog:                come lo abbiamo reso governabile](https://linkalab.it/ricerca-sviluppo-agente-ai-data-catalog-governance-openmetadata/) <sub>10.11.2026</sub>
-- [Gen-Z e lavoro nell’era dell’AI: i valori “non negoziabili” che ridefiniscono il recruiting](https://linkalab.it/gen-z-lavoro-ai-employer-branding-valori/) <sub>05.11.2026</sub>
 
 <!-- BLOG-POST-LIST:END -->
 
