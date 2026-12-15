@@ -60,10 +60,10 @@ Two pieces published in September: one on why an agent cannot act with a person'
 
 | Format | How it works |
 |---|---|
-| [AI workshop](https://www.linkalab.it/workshop-sullai/) | A day of real cases and hands-on exercises, to see what is within reach |
-| [Discovery](https://www.linkalab.it/discovery/) | Focused analysis to pick the approach before any code gets written |
-| [AI & Data on demand](https://www.linkalab.it/ai-data-on-demand/) | Our skills applied to one specific need, without standing up a full project |
-| [Datalab](https://www.linkalab.it/datalab/) | Both teams working under shared governance, so the company also learns to maintain what gets built |
+| AI workshop | A day of real cases and hands-on exercises, to see what is within reach |
+| Discovery | Focused analysis to pick the approach before any code gets written |
+| AI & Data on demand | Our skills applied to one specific need, without standing up a full project |
+| Datalab | Both teams working under shared governance, so the company also learns to maintain what gets built |
 
 ## What we work with
 
@@ -92,4 +92,4 @@ Data engineers, data scientists, data analysts, AI engineers. We work on agents 
 
 ## Find us
 
-[Website](https://www.linkalab.it/) · [About](https://www.linkalab.it/chi-siamo/) · [Case studies](https://www.linkalab.it/casi-studio/) · [R&D](https://www.linkalab.it/ricerca-sviluppo/) · [LinkedIn](https://www.linkedin.com/company/linkalab/) · [Contact](https://www.linkalab.it/contatti/)
+[Website](https://www.linkalab.it/) · [About](https://www.linkalab.it/chi-siamo/) · [Case studies](https://www.linkalab.it/casi-studio/) · [R&D](https://www.linkalab.it/category/ricerca-sviluppo/) · [LinkedIn](https://www.linkedin.com/company/linkalab/) · [Contact](https://www.linkalab.it/contatti/)

@@ -60,10 +60,10 @@ Due approfondimenti pubblicati a settembre: uno sul perché un agente non può a
 
 | Modalità | Come funziona |
 |---|---|
-| [Workshop sull'AI](https://www.linkalab.it/workshop-sullai/) | Una giornata sul campo, con casi reali ed esercizi, per capire cosa è alla portata dell'azienda |
-| [Discovery](https://www.linkalab.it/discovery/) | Analisi mirata per scegliere l'approccio prima di scrivere codice |
-| [AI & Data on demand](https://www.linkalab.it/ai-data-on-demand/) | Competenze nostre su un bisogno circoscritto, senza montare un progetto intero |
-| [Datalab](https://www.linkalab.it/datalab/) | I due team lavorano insieme su una governance condivisa, così l'azienda impara anche a mantenere quello che costruiamo insieme |
+| Workshop sull'AI | Una giornata sul campo, con casi reali ed esercizi, per capire cosa è alla portata dell'azienda |
+| Discovery | Analisi mirata per scegliere l'approccio prima di scrivere codice |
+| AI & Data on demand | Competenze nostre su un bisogno circoscritto, senza montare un progetto intero |
+| Datalab | I due team lavorano insieme su una governance condivisa, così l'azienda impara anche a mantenere quello che costruiamo insieme |
 
 ## Con cosa lavoriamo
 
@@ -92,4 +92,4 @@ Data engineer, data scientist, data analyst, AI engineer. Lavoriamo su agenti ch
 
 ## Dove trovarci
 
-[Sito](https://www.linkalab.it/) · [Chi siamo](https://www.linkalab.it/chi-siamo/) · [Casi studio](https://www.linkalab.it/casi-studio/) · [Ricerca e sviluppo](https://www.linkalab.it/ricerca-sviluppo/) · [LinkedIn](https://www.linkedin.com/company/linkalab/) · [Contatti](https://www.linkalab.it/contatti/)
+[Sito](https://www.linkalab.it/) · [Chi siamo](https://www.linkalab.it/chi-siamo/) · [Casi studio](https://www.linkalab.it/casi-studio/) · [Ricerca e sviluppo](https://www.linkalab.it/category/ricerca-sviluppo/) · [LinkedIn](https://www.linkedin.com/company/linkalab/) · [Contatti](https://www.linkalab.it/contatti/)
