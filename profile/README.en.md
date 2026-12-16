@@ -76,11 +76,11 @@ AWS cloud, data pipelines, machine learning and agentic systems, business intell
 We write about enterprise AI from the point of view of the people who have to run it and then defend it: rules, accountability, control, and now and then the technical arithmetic nobody bothers to do. The articles are in Italian.
 
 <!-- BLOG-POST-LIST:START -->
+- [Oltre il Vendor Lock-in: Disposable Software e AI custom su misura](https://linkalab.it/disposable-software-ai-custom-vendor-lock-in/) <sub>16.12.2026</sub>
 - [Amazon Ergo: Bedrock a 1 dollaro o un nodo da otto H200 per ospitarlo](https://linkalab.it/ricerca-sviluppo-amazon-ergo-modello-open-weight/) <sub>15.12.2026</sub>
 - [Correggere i dati senza perderli: come abbiamo progettato un rule engine per scenari su Microsoft Fabric](https://linkalab.it/ricerca-sviluppo-rule-engine-microsoft-fabric-correzione-dati/) <sub>04.12.2026</sub>
 - [Orchestrazione Agentica: come governare ecosistemi di agenti AI in azienda](https://linkalab.it/linkalab-magazine-orchestrazione-agentica-agenti-ai-azienda/) <sub>03.12.2026</sub>
 - [I permessi degli agenti AI alla prova degli attacchi](https://linkalab.it/ricerca-sviluppo-permessi-agenti-ai-prompt-injection-controllo-azioni/) <sub>30.11.2026</sub>
-- [Gemma 4 E2B su una GPU da portatile: LoRA consente di ottenere un incremento relativo della F1 di circa il 34,4%](https://linkalab.it/ricerca-sviluppo-gemma-4-e2b-lora-fine-tuning-gpu-8gb/) <sub>24.11.2026</sub>
 
 <!-- BLOG-POST-LIST:END -->
 
