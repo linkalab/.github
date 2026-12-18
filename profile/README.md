@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/linkalab/.github/main/profile/assets/banner-it-dark.png">
-  <img src="https://raw.githubusercontent.com/linkalab/.github/main/profile/assets/banner-it-light.png" alt="Linkalab, a company of Lynx Group. Dati e AI per l'impresa, Cagliari e Milano. AI su misura, con i tuoi dati.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/linkalab/.github/main/profile/assets/banner-it-dark-guida.png">
+  <img src="https://raw.githubusercontent.com/linkalab/.github/main/profile/assets/banner-it-light-guida.png" alt="Linkalab, a company of Lynx Group. Dati e AI per l'impresa, Cagliari e Milano. La tua guida nell’intelligenza artificiale.">
 </picture>
 
 <p align="right"><a href="https://github.com/linkalab/.github/blob/main/profile/README.en.md"><img src="https://raw.githubusercontent.com/linkalab/.github/main/profile/assets/flag-us.png" height="16" alt=""> Read this in English</a></p>
