@@ -97,14 +97,14 @@ def test_render_con_payoff_alternativo_sostituisce_solo_il_payoff(build, chrome)
     )
 
     pagina = (build / "_cover-it-dark-guida.html").read_text(encoding="utf-8")
-    assert render_cover.PAYOFF_ALTERNATIVI["guida"]["it"] in pagina
+    assert render_banner.PAYOFF_ALTERNATIVI["guida"]["it"] in pagina
     assert render_banner.COPY["it"]["payoff"] not in pagina
     assert render_banner.COPY["it"]["eyebrow"] in pagina
     assert out.name == "linkedin-cover-it-dark-guida.png"
 
 
 def test_il_payoff_guida_porta_il_testo_richiesto():
-    testo = render_cover.PAYOFF_ALTERNATIVI["guida"]["it"]
+    testo = render_banner.PAYOFF_ALTERNATIVI["guida"]["it"]
     assert "La tua guida" in testo
     assert "nell’intelligenza artificiale" in testo
 

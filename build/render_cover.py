@@ -37,16 +37,6 @@ ASSET_RICHIESTI = [
 ]
 
 
-# Payoff alternativi solo per la copertina: affiancano quello del banner
-# senza sostituirlo, e producono PNG col suffisso della chiave. Una lingua
-# assente qui non genera la variante (il testo lo decide chi lo approva).
-PAYOFF_ALTERNATIVI = {
-    "guida": {
-        "it": "La tua guida<br><em>nell’intelligenza artificiale</em>",
-    },
-}
-
-
 def controlla_asset() -> list[str]:
     """Restituisce i nomi degli asset mancanti in build/."""
     return [nome for nome in ASSET_RICHIESTI if not (BUILD / nome).is_file()]
@@ -58,7 +48,7 @@ def render(
     if alternativa is None:
         payoff, suffisso = render_banner.COPY[lang]["payoff"], ""
     else:
-        payoff, suffisso = PAYOFF_ALTERNATIVI[alternativa][lang], f"-{alternativa}"
+        payoff, suffisso = render_banner.PAYOFF_ALTERNATIVI[alternativa][lang], f"-{alternativa}"
     html = (
         template.replace("__BG__", render_banner.VARIANTS[variant])
         .replace("__EYEBROW__", render_banner.COPY[lang]["eyebrow"])
@@ -105,7 +95,7 @@ def main() -> int:
     template = (BUILD / "cover.html.tpl").read_text(encoding="utf-8")
 
     combinazioni = [(lang, None) for lang in render_banner.COPY] + [
-        (lang, chiave) for chiave, testi in PAYOFF_ALTERNATIVI.items() for lang in testi
+        (lang, chiave) for chiave, testi in render_banner.PAYOFF_ALTERNATIVI.items() for lang in testi
     ]
     for lang, alternativa in combinazioni:
         for variant in render_banner.VARIANTS:

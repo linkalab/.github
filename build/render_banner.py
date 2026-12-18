@@ -35,6 +35,16 @@ COPY = {
     },
 }
 
+# Payoff alternativi, condivisi con la copertina LinkedIn: affiancano
+# quello di COPY senza sostituirlo e producono PNG col suffisso della
+# chiave. Una lingua assente qui non genera la variante, perche' il testo
+# lo decide chi lo approva, non chi lo traduce.
+PAYOFF_ALTERNATIVI = {
+    "guida": {
+        "it": "La tua guida<br><em>nell\u2019intelligenza artificiale</em>",
+    },
+}
+
 # La colonna di testo sta a sinistra nel banner storico; "right" e' la
 # variante speculare, che affianca la prima invece di sostituirla.
 LAYOUTS = {
@@ -76,14 +86,26 @@ def controlla_asset() -> list[str]:
     return [nome for nome in ASSET_RICHIESTI if not (BUILD / nome).is_file()]
 
 
-def render(*, lang: str, variant: str, template: str, chrome: str, layout: str = "left") -> Path:
+def render(
+    *,
+    lang: str,
+    variant: str,
+    template: str,
+    chrome: str,
+    layout: str = "left",
+    alternativa: str | None = None,
+) -> Path:
+    if alternativa is None:
+        payoff, suffisso = COPY[lang]["payoff"], ""
+    else:
+        payoff, suffisso = PAYOFF_ALTERNATIVI[alternativa][lang], f"-{alternativa}"
     html = (
         template.replace("__BG__", VARIANTS[variant])
         .replace("__EYEBROW__", COPY[lang]["eyebrow"])
-        .replace("__PAYOFF__", COPY[lang]["payoff"])
+        .replace("__PAYOFF__", payoff)
         .replace("__LAYOUT__", LAYOUTS[layout]["classe"])
     )
-    nome = f"banner-{lang}-{variant}{LAYOUTS[layout]['suffisso']}"
+    nome = f"banner-{lang}-{variant}{suffisso}{LAYOUTS[layout]['suffisso']}"
     page = BUILD / f"_{nome}.html"
     page.write_text(html, encoding="utf-8")
 
@@ -123,7 +145,10 @@ def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     template = (BUILD / "banner.html.tpl").read_text(encoding="utf-8")
 
-    for lang in COPY:
+    combinazioni = [(lang, None) for lang in COPY] + [
+        (lang, chiave) for chiave, testi in PAYOFF_ALTERNATIVI.items() for lang in testi
+    ]
+    for lang, alternativa in combinazioni:
         for variant in VARIANTS:
             for layout in LAYOUTS:
                 out = render(
@@ -132,6 +157,7 @@ def main() -> int:
                     template=template,
                     chrome=chrome,
                     layout=layout,
+                    alternativa=alternativa,
                 )
                 print(f"{out.relative_to(BUILD.parent)}  {out.stat().st_size // 1024} KB")
     return 0

@@ -104,6 +104,24 @@ def test_render_right_specchia_il_layout_in_un_file_affiancato(build, chrome):
     assert "class='mirror'" in pagina
 
 
+def test_render_con_payoff_alternativo_sostituisce_solo_il_payoff(build, chrome):
+    out = render_banner.render(
+        lang="it", variant="light", template=TEMPLATE, chrome="chrome", alternativa="guida"
+    )
+
+    pagina = (build / "_banner-it-light-guida.html").read_text(encoding="utf-8")
+    assert render_banner.PAYOFF_ALTERNATIVI["guida"]["it"] in pagina
+    assert render_banner.COPY["it"]["payoff"] not in pagina
+    assert render_banner.COPY["it"]["eyebrow"] in pagina
+    assert out == build / "profile" / "assets" / "banner-it-light-guida.png"
+
+
+def test_il_payoff_guida_porta_il_testo_richiesto():
+    testo = render_banner.PAYOFF_ALTERNATIVI["guida"]["it"]
+    assert "La tua guida" in testo
+    assert "nell\u2019intelligenza artificiale" in testo
+
+
 def test_render_restituisce_il_png_nominato_per_lingua_e_variante(build, chrome):
     out = render_banner.render(lang="en", variant="dark", template=TEMPLATE, chrome="chrome")
 
@@ -177,7 +195,7 @@ def test_main_nomina_gli_asset_mancanti_e_dice_dove_prenderli(build, chrome, cap
     assert "Design System" in err
 
 
-def test_main_genera_le_otto_combinazioni(build, chrome):
+def test_main_genera_le_combinazioni_standard_e_le_alternative(build, chrome):
     assert render_banner.main() == 0
 
     prodotti = sorted(p.name for p in (build / "profile" / "assets").iterdir())
@@ -186,8 +204,12 @@ def test_main_genera_le_otto_combinazioni(build, chrome):
         "banner-en-dark.png",
         "banner-en-light-right.png",
         "banner-en-light.png",
+        "banner-it-dark-guida-right.png",
+        "banner-it-dark-guida.png",
         "banner-it-dark-right.png",
         "banner-it-dark.png",
+        "banner-it-light-guida-right.png",
+        "banner-it-light-guida.png",
         "banner-it-light-right.png",
         "banner-it-light.png",
     ]
@@ -205,5 +227,5 @@ def test_main_riporta_una_riga_per_banner(build, chrome, capsys):
     render_banner.main()
 
     righe = capsys.readouterr().out.strip().splitlines()
-    assert len(righe) == 8
+    assert len(righe) == 12
     assert all(riga.endswith("KB") for riga in righe)
