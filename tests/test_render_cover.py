@@ -139,7 +139,9 @@ def test_main_genera_le_combinazioni_standard_e_le_alternative(build, chrome):
 
     prodotti = sorted(p.name for p in (build / "profile" / "assets").iterdir())
     assert prodotti == [
+        "linkedin-cover-en-dark-guida.png",
         "linkedin-cover-en-dark.png",
+        "linkedin-cover-en-light-guida.png",
         "linkedin-cover-en-light.png",
         "linkedin-cover-it-dark-guida.png",
         "linkedin-cover-it-dark.png",
@@ -160,5 +162,5 @@ def test_main_riporta_una_riga_per_copertina(build, chrome, capsys):
     render_cover.main()
 
     righe = capsys.readouterr().out.strip().splitlines()
-    assert len(righe) == 6
+    assert len(righe) == 8
     assert all(riga.endswith("KB") for riga in righe)

@@ -122,6 +122,12 @@ def test_il_payoff_guida_porta_il_testo_richiesto():
     assert "nell\u2019intelligenza artificiale" in testo
 
 
+def test_il_payoff_guida_inglese_porta_la_traduzione_approvata():
+    testo = render_banner.PAYOFF_ALTERNATIVI["guida"]["en"]
+    assert "Your guide" in testo
+    assert "through artificial intelligence" in testo
+
+
 def test_render_restituisce_il_png_nominato_per_lingua_e_variante(build, chrome):
     out = render_banner.render(lang="en", variant="dark", template=TEMPLATE, chrome="chrome")
 
@@ -200,8 +206,12 @@ def test_main_genera_le_combinazioni_standard_e_le_alternative(build, chrome):
 
     prodotti = sorted(p.name for p in (build / "profile" / "assets").iterdir())
     assert prodotti == [
+        "banner-en-dark-guida-right.png",
+        "banner-en-dark-guida.png",
         "banner-en-dark-right.png",
         "banner-en-dark.png",
+        "banner-en-light-guida-right.png",
+        "banner-en-light-guida.png",
         "banner-en-light-right.png",
         "banner-en-light.png",
         "banner-it-dark-guida-right.png",
@@ -227,5 +237,5 @@ def test_main_riporta_una_riga_per_banner(build, chrome, capsys):
     render_banner.main()
 
     righe = capsys.readouterr().out.strip().splitlines()
-    assert len(righe) == 12
+    assert len(righe) == 16
     assert all(riga.endswith("KB") for riga in righe)

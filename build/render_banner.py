@@ -42,6 +42,7 @@ COPY = {
 PAYOFF_ALTERNATIVI = {
     "guida": {
         "it": "La tua guida<br><em>nell\u2019intelligenza artificiale</em>",
+        "en": "Your guide<br><em>through artificial intelligence</em>",
     },
 }
 
