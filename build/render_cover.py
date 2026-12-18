@@ -37,21 +37,38 @@ ASSET_RICHIESTI = [
 ]
 
 
+# Payoff alternativi solo per la copertina: affiancano quello del banner
+# senza sostituirlo, e producono PNG col suffisso della chiave. Una lingua
+# assente qui non genera la variante (il testo lo decide chi lo approva).
+PAYOFF_ALTERNATIVI = {
+    "guida": {
+        "it": "La tua guida<br><em>nell’intelligenza artificiale</em>",
+    },
+}
+
+
 def controlla_asset() -> list[str]:
     """Restituisce i nomi degli asset mancanti in build/."""
     return [nome for nome in ASSET_RICHIESTI if not (BUILD / nome).is_file()]
 
 
-def render(*, lang: str, variant: str, template: str, chrome: str) -> Path:
+def render(
+    *, lang: str, variant: str, template: str, chrome: str, alternativa: str | None = None
+) -> Path:
+    if alternativa is None:
+        payoff, suffisso = render_banner.COPY[lang]["payoff"], ""
+    else:
+        payoff, suffisso = PAYOFF_ALTERNATIVI[alternativa][lang], f"-{alternativa}"
     html = (
         template.replace("__BG__", render_banner.VARIANTS[variant])
         .replace("__EYEBROW__", render_banner.COPY[lang]["eyebrow"])
-        .replace("__PAYOFF__", render_banner.COPY[lang]["payoff"])
+        .replace("__PAYOFF__", payoff)
     )
-    page = BUILD / f"_cover-{lang}-{variant}.html"
+    nome = f"{lang}-{variant}{suffisso}"
+    page = BUILD / f"_cover-{nome}.html"
     page.write_text(html, encoding="utf-8")
 
-    out = OUT / f"linkedin-cover-{lang}-{variant}.png"
+    out = OUT / f"linkedin-cover-{nome}.png"
     subprocess.run(
         [
             chrome,
@@ -87,9 +104,18 @@ def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     template = (BUILD / "cover.html.tpl").read_text(encoding="utf-8")
 
-    for lang in render_banner.COPY:
+    combinazioni = [(lang, None) for lang in render_banner.COPY] + [
+        (lang, chiave) for chiave, testi in PAYOFF_ALTERNATIVI.items() for lang in testi
+    ]
+    for lang, alternativa in combinazioni:
         for variant in render_banner.VARIANTS:
-            out = render(lang=lang, variant=variant, template=template, chrome=chrome)
+            out = render(
+                lang=lang,
+                variant=variant,
+                template=template,
+                chrome=chrome,
+                alternativa=alternativa,
+            )
             print(f"{out.relative_to(BUILD.parent)}  {out.stat().st_size // 1024} KB")
     return 0
 
